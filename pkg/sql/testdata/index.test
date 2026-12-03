@@ -1,0 +1,125 @@
+statement ok
+CREATE TABLE c (w INT, d INT, id INT, last TEXT, first TEXT, bal DECIMAL(10,2), PRIMARY KEY (w, d, id), INDEX c_name (w, d, last, first))
+
+statement ok
+INSERT INTO c VALUES (1,1,1,'smith','al',10.5), (1,1,2,'smith','bo',20), (1,1,3,'jones','cy',30.129), (1,2,1,'smith','di',40), (2,1,1,'smith','ed',50)
+
+query
+SELECT id FROM c WHERE w = 1 AND d = 1 AND last = 'smith' ORDER BY first
+----
+1
+2
+
+query
+EXPLAIN SELECT id FROM c WHERE w = 1 AND d = 1 AND last = 'smith' ORDER BY first
+----
+project  (rows=1 cost=0.5)
+  project  (rows=1 cost=0.5)
+    scan c@c_name spans=1  (rows=1 cost=0.5)
+
+query
+SELECT bal FROM c WHERE w = 1 AND d = 1 AND id = 3
+----
+30.13
+
+query
+SELECT id FROM c WHERE w = 1 AND d = 1 ORDER BY id DESC LIMIT 1
+----
+3
+
+statement ok
+CREATE UNIQUE INDEX c_first ON c (first) STORING (bal)
+
+statement error 23505
+INSERT INTO c VALUES (9,9,9,'x','al',0)
+
+query
+SELECT bal FROM c WHERE first = 'bo'
+----
+20.00
+
+statement ok
+UPDATE c SET first = 'zz', last = 'brown' WHERE w = 1 AND d = 1 AND id = 2
+
+query
+SELECT w, d, id FROM c WHERE first = 'zz'
+----
+1 1 2
+
+query
+SELECT count(*) FROM c WHERE first = 'bo'
+----
+0
+
+query
+SELECT first FROM c WHERE w = 1 AND d = 1 AND last = 'brown'
+----
+zz
+
+statement ok
+DELETE FROM c WHERE first = 'zz'
+
+query
+SELECT count(*) FROM c WHERE w = 1 AND d = 1 AND last = 'brown'
+----
+0
+
+statement error 23505
+CREATE UNIQUE INDEX c_last ON c (last)
+
+statement ok
+CREATE INDEX c_bal ON c (bal DESC)
+
+query
+SELECT bal FROM c WHERE bal > 15 AND bal <= 40 ORDER BY bal DESC
+----
+40.00
+30.13
+
+query
+SELECT id FROM c WHERE w IN (1, 2) AND d = 1 AND id = 1 ORDER BY w
+----
+1
+1
+
+statement ok
+DROP INDEX c_bal
+
+statement ok
+ALTER TABLE c ADD COLUMN note TEXT DEFAULT 'n/a'
+
+query
+SELECT id, note FROM c WHERE w = 2
+----
+1 n/a
+
+statement ok
+ALTER TABLE c DROP COLUMN note
+
+statement error 42703
+SELECT note FROM c
+
+statement ok
+CREATE TABLE o (id INT PRIMARY KEY, cw INT, cd INT, cid INT, amt FLOAT)
+
+statement ok
+INSERT INTO o VALUES (1,1,1,1,5), (2,1,1,1,7), (3,1,2,1,1), (4,2,1,1,2), (5,3,3,3,9)
+
+query rowsort
+SELECT c.first, sum(o.amt) FROM c JOIN o ON o.cw = c.w AND o.cd = c.d AND o.cid = c.id GROUP BY c.first
+----
+al 12
+di 1
+ed 2
+
+query rowsort
+SELECT o.id, c.first FROM o LEFT JOIN c ON o.cw = c.w AND o.cd = c.d AND o.cid = c.id WHERE o.id >= 4
+----
+4 ed
+5 NULL
+
+statement ok
+ANALYZE c
+
+statement ok
+ANALYZE o

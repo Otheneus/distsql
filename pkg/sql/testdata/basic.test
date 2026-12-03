@@ -1,0 +1,179 @@
+statement ok
+CREATE TABLE t (id INT PRIMARY KEY, name TEXT NOT NULL, score FLOAT, d DATE, ok BOOL DEFAULT true)
+
+statement ok
+INSERT INTO t VALUES (1, 'ann', 1.5, '2024-01-02', false), (2, 'bob', NULL, NULL, DEFAULT), (3, 'cy', 3.25, '2024-03-01', true)
+
+query
+SELECT * FROM t ORDER BY id
+----
+1 ann 1.5 2024-01-02 false
+2 bob NULL NULL true
+3 cy 3.25 2024-03-01 true
+
+statement error 23505
+INSERT INTO t VALUES (1, 'dup')
+
+statement error 23502
+INSERT INTO t (id) VALUES (9)
+
+statement error 42P01
+SELECT * FROM nope
+
+statement error 42703
+SELECT nope FROM t
+
+query
+SELECT id, name FROM t WHERE score > 1 AND d >= '2024-02-01'
+----
+3 cy
+
+query
+SELECT count(*), count(score), sum(score), min(name), max(id), avg(id) FROM t
+----
+3 2 4.75 ann 3 2
+
+query
+SELECT ok, count(*) FROM t GROUP BY ok HAVING count(*) > 1
+----
+true 2
+
+query
+SELECT id FROM t WHERE score IS NULL OR name LIKE 'a%' ORDER BY id DESC
+----
+2
+1
+
+query
+SELECT id, CASE WHEN score IS NULL THEN 'none' WHEN score > 2 THEN 'hi' ELSE 'lo' END, coalesce(score, 0) + 1 FROM t ORDER BY 1
+----
+1 lo 2.5
+2 none 1
+3 hi 4.25
+
+query
+SELECT 1 + 2 * 3, 7 / 2, 7 % 3, 'a' || 'b', upper('x'), length('héllo'), NULL IS NULL, 2 BETWEEN 1 AND 3, 5 IN (1, 5), CAST('12' AS INT) + 1
+----
+7 3 1 ab X 5 true true true 13
+
+statement error 22012
+SELECT 1 / 0
+
+query
+UPDATE t SET score = score * 2, name = name || '!' WHERE id = 1 RETURNING id, name, score
+----
+1 ann! 3
+
+query
+DELETE FROM t WHERE id = 2 RETURNING name
+----
+bob
+
+query
+SELECT id FROM t ORDER BY id LIMIT 1 OFFSET 1
+----
+3
+
+statement ok
+INSERT INTO t (id, name) VALUES (1, 'x') ON CONFLICT DO NOTHING
+
+statement ok
+INSERT INTO t (id, name, score) VALUES (1, 'zed', 10) ON CONFLICT (id) DO UPDATE SET score = t.score + excluded.score
+
+statement ok
+UPSERT INTO t (id, name) VALUES (7, 'seven'), (3, 'three')
+
+query
+SELECT id, name, score FROM t ORDER BY id
+----
+1 ann! 13
+3 three 3.25
+7 seven NULL
+
+query rowsort
+SELECT DISTINCT ok FROM t
+----
+true
+false
+
+query rowsort
+SELECT id FROM t WHERE id IN (SELECT id FROM t WHERE id > 1) UNION ALL SELECT 100
+----
+3
+7
+100
+
+query
+SELECT (SELECT max(id) FROM t), EXISTS (SELECT 1 FROM t WHERE id = 99)
+----
+7 false
+
+statement ok
+BEGIN
+
+statement ok
+INSERT INTO t (id, name) VALUES (50, 'tmp')
+
+statement error 23505
+INSERT INTO t (id, name) VALUES (50, 'tmp')
+
+statement error 25P02
+SELECT 1
+
+statement ok
+ROLLBACK
+
+query
+SELECT count(*) FROM t WHERE id = 50
+----
+0
+
+statement ok
+BEGIN ISOLATION LEVEL SERIALIZABLE
+
+statement ok
+INSERT INTO t (id, name) VALUES (51, 'kept')
+
+statement ok
+COMMIT
+
+query
+SELECT name FROM t WHERE id = 51
+----
+kept
+
+query
+SELECT version() LIKE 'PostgreSQL%', current_database()
+----
+true defaultdb
+
+statement ok
+SET application_name = 'x'
+
+query
+SHOW application_name
+----
+x
+
+query
+SHOW TABLES
+----
+t
+
+statement ok
+CREATE TABLE nopk (a INT, b TEXT)
+
+statement ok
+INSERT INTO nopk VALUES (1, 'x'), (1, 'x')
+
+query
+SELECT * FROM nopk
+----
+1 x
+1 x
+
+statement ok
+DROP TABLE nopk
+
+statement error 42P01
+SELECT * FROM nopk
