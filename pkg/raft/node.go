@@ -338,6 +338,11 @@ func (n *Node) becomeFollower(term, lead uint64) {
 	n.transferee = None
 	if wasLeader {
 		n.prs = nil
+		// Do not leave proposers waiting on a leadership that is gone: an
+		// entry that never reaches the log of a later leader would
+		// otherwise keep its caller (and anything it holds) blocked
+		// until the log happens to grow past its index.
+		n.failWaitersFrom(n.commit+1, ErrLeadershipLost)
 		for _, r := range n.pendingReads {
 			r.ch <- &ErrNotLeader{LeaderHint: lead}
 		}

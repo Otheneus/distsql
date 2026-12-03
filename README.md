@@ -36,10 +36,12 @@ Five nodes are no faster than three here: every node shares the same virtual dis
 
 **Fault injection** (`cmd/chaos`, 5 in-process nodes on the LSM engine, small ranges so data spans 5-6 ranges, each run 15 s of list-append + bank transactions while the nemesis kills/restarts nodes, partitions and isolates nodes, and skews clocks):
 
-| Runs | Isolation checked | Committed txns | Indeterminate | Faults injected | Anomalies |
-|---|---|---|---|---|---|
-| 40 | snapshot isolation (mixed SI + serializable txns) | 5,246 | 241 | 218 | 0 |
-| 20 | serializable | 2,539 | 123 | 110 | 0 |
+| Runs | Isolation checked | Committed txns | Indeterminate | Faults injected | Anomalies | Stalled runs (> 2 min) |
+|---|---|---|---|---|---|---|
+| 40 | snapshot isolation (mixed SI + serializable txns) | 5,497 | 145 | 216 | 0 | 0 (longest run 23 s) |
+| 20 | serializable | 2,586 | 88 | 109 | 0 | 0 (longest run 24 s) |
+
+The chaos runs found two liveness bugs, both fixed: (1) a Raft leader that stepped down left its uncommitted proposals waiting forever, and the KV layer held key latches until they resolved, so keys on a quiet range stayed blocked; step-down now fails them as ambiguous. (2) A range lookup that met an intent left by a split whose node was killed tried to push that transaction, which needed another range lookup, which met the same intent: unbounded recursion at full CPU. Range lookups are now inconsistent reads that skip intents (as in CockroachDB); a stale answer is corrected by the RangeKeyMismatch retry.
 
 **Storage engine** (`go test -bench` in `pkg/storage/lsm`, 16-byte keys, 100-byte values): 4.8 µs/put, 4.5-5.6 µs/get (200k keys), 215-254 ns for a missing key (99% skipped by the bloom filter), group commit of 174 writes per fsync under parallel sync writes.
 
@@ -101,4 +103,3 @@ Honest list of what is simplified or missing:
 - Chaos runs use the in-process cluster (killed nodes keep their engine; no torn writes). Real-process kill -9 is exercised by the recovery benchmark only.
 - SQL gaps: no correlated subqueries, CTEs, window functions, foreign keys, CHECK constraints or savepoints; DECIMAL is float64 rounded to scale; schema changes are not resumed if their node dies.
 - Raft: no joint consensus (one membership change at a time), snapshots sent as one message.
-- Known liveness issue: in 2 of 20 serializable chaos runs the cluster stalled for several minutes under faults before finishing (no anomalies; under investigation).

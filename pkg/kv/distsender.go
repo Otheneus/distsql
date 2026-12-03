@@ -124,7 +124,7 @@ func (ds *DistSender) lookup(ctx context.Context, key []byte, inclusiveEnd bool)
 	return d, nil
 }
 
-// lookupMeta reads the descriptor from the meta index (a consistent
+// lookupMeta reads the descriptor from the meta index (an inconsistent
 // read on range 1), bypassing the cache.
 func (ds *DistSender) lookupMeta(ctx context.Context, key []byte, inclusiveEnd bool) (*RangeDescriptor, *Error) {
 	from := MetaKey(keyNext(key))
@@ -132,8 +132,10 @@ func (ds *DistSender) lookupMeta(ctx context.Context, key []byte, inclusiveEnd b
 		from = MetaKey(key)
 	}
 	for {
-		ba := &BatchRequest{Requests: []Request{{Method: Scan, Key: from, EndKey: metaMax, MaxKeys: 1}}}
-		br, perr := ds.sendToDesc(ctx, ba, ds.firstRange())
+		ba := &BatchRequest{Requests: []Request{{Method: Scan, Key: from, EndKey: metaMax, MaxKeys: 1}}, Inconsistent: true}
+		// sendRPC, not sendToDesc: an inconsistent read never returns
+		// WriteIntentError, and pushing from here would recurse.
+		br, perr := ds.sendRPC(ctx, ba, ds.firstRange())
 		if perr != nil {
 			if perr.Kind == ErrRangeKeyMismatch && ctx.Err() == nil {
 				continue

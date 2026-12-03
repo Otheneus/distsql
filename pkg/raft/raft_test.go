@@ -151,8 +151,11 @@ func TestLogDivergenceRepair(t *testing.T) {
 	// Heal: the old leader's divergent suffix is replaced.
 	c.net.Heal()
 	for i := 0; i < k; i++ {
-		if err := <-errs; !errors.Is(err, ErrProposalDropped) {
-			t.Fatalf("divergent proposal: want ErrProposalDropped, got %v", err)
+		// The isolated leader steps down (check-quorum or the new term),
+		// which fails its uncommitted proposals as ambiguous; if it learns
+		// of the new term only via the overwriting append, they are dropped.
+		if err := <-errs; !errors.Is(err, ErrProposalDropped) && !errors.Is(err, ErrLeadershipLost) {
+			t.Fatalf("divergent proposal: want ErrProposalDropped or ErrLeadershipLost, got %v", err)
 		}
 	}
 	got := c.waitConverged(13)

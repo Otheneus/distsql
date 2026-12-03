@@ -273,9 +273,13 @@ type BatchRequest struct {
 	// IgnoreTxns: transactions the reader pushed and found still
 	// pending; their intents above the read timestamp are skipped.
 	IgnoreTxns []mvcc.TxnID
-	From       NodeID
-	Requests   []Request
-	Gossip     *GossipInfo // node-level message; no Requests
+	// Inconsistent (read-only, non-txn): return committed values and skip
+	// intents instead of failing on them. Used for meta lookups, which
+	// must not push transactions (pushing needs a lookup itself).
+	Inconsistent bool
+	From         NodeID
+	Requests     []Request
+	Gossip       *GossipInfo // node-level message; no Requests
 
 	// aborted (client side only) lets a txn stop waiting on a
 	// conflicting txn once it learns it was itself aborted.

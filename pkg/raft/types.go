@@ -224,6 +224,10 @@ var (
 	// ErrProposalDropped: the entry was overwritten by another leader's
 	// log; it was not applied.
 	ErrProposalDropped = errors.New("raft: proposal dropped")
+	// ErrLeadershipLost: the leader stepped down before the proposal
+	// committed. Its outcome is unknown (another leader may still commit
+	// it), so callers must treat it as ambiguous.
+	ErrLeadershipLost = errors.New("raft: leadership lost before commit; outcome unknown")
 	// ErrConfChangeInProgress: another membership change is not applied yet.
 	ErrConfChangeInProgress = errors.New("raft: membership change already in progress")
 	// ErrInvalidConfChange: the change makes no sense for the current

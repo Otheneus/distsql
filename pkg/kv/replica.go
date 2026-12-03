@@ -650,7 +650,7 @@ func (r *Replica) evalRead(ba *BatchRequest, now hlc.Timestamp) *BatchResponse {
 	for i := 0; i < len(ba.Requests); i++ {
 		req := &ba.Requests[i]
 		resp := &br.Responses[i]
-		opts := mvcc.ReadOptions{GlobalUncertaintyLimit: limit, MaxKeys: req.MaxKeys}
+		opts := mvcc.ReadOptions{GlobalUncertaintyLimit: limit, MaxKeys: req.MaxKeys, Inconsistent: ba.Inconsistent && txn == nil}
 		lo, hi := req.Key, req.EndKey
 		readTS := ts
 		do := func() (skipped []mvcc.Intent, err error) {

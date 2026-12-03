@@ -51,6 +51,7 @@ var (
 	engine    = flag.String("engine", "lsm", "lsm | mem")
 	outDir    = flag.String("out", "chaos-runs", "where to write summaries / failing histories")
 	seed      = flag.Int64("seed", time.Now().UnixNano(), "base seed")
+	maxRun    = flag.Duration("max-run", 2*time.Minute, "a run taking longer counts as a liveness failure")
 	noFaults  = flag.Bool("no-faults", false, "disable the nemesis (baseline)")
 	pprofAddr = flag.String("pprof", "", "serve net/http/pprof here (debugging hangs)")
 )
@@ -77,6 +78,8 @@ type RunSummary struct {
 	BankValid  bool           `json:"bank_valid"`
 	BankErrors []string       `json:"bank_errors,omitempty"`
 	Valid      bool           `json:"valid"`
+	WallSec    float64        `json:"wall_seconds"`
+	Stalled    bool           `json:"stalled"` // took longer than -max-run
 }
 
 func main() {
@@ -90,8 +93,15 @@ func main() {
 	}
 	var all []RunSummary
 	bad := 0
+	stalled := 0
 	for i := 0; i < *runs; i++ {
+		t0 := time.Now()
 		s, err := oneRun(i, *seed+int64(i)*1_000_003)
+		s.WallSec = time.Since(t0).Seconds()
+		if s.WallSec > maxRun.Seconds() {
+			s.Stalled = true
+			stalled++
+		}
 		if err != nil {
 			log.Fatalf("run %d: %v", i, err)
 		}
@@ -113,8 +123,9 @@ func main() {
 			faults += n
 		}
 	}
-	fmt.Printf("\n%d runs, %d with anomalies; txns ok=%d fail=%d indeterminate=%d; %d faults injected\n", len(all), bad, ok, fail, info, faults)
-	if bad > 0 {
+	fmt.Printf("\n%d runs, %d with anomalies, %d stalled (> %v); txns ok=%d fail=%d indeterminate=%d; %d faults injected\n",
+		len(all), bad, stalled, *maxRun, ok, fail, info, faults)
+	if bad > 0 || stalled > 0 {
 		os.Exit(1)
 	}
 }
@@ -201,7 +212,9 @@ func oneRun(run int, seed int64) (RunSummary, error) {
 	for id := uint64(1); id <= uint64(*nodes); id++ {
 		c.SetSkew(id, 0)
 		if c.Node(id) == nil {
-			_ = c.Restart(id)
+			if err := c.Restart(id); err != nil {
+				log.Printf("restart n%d: %v", id, err)
+			}
 		}
 	}
 	// final reads of all keys (one txn per key, serializable)
@@ -489,7 +502,9 @@ func nemesis(c *kvtest.Cluster, r *rand.Rand, d time.Duration, count map[string]
 			c.Kill(id)
 			count["kill"]++
 			time.Sleep(hold)
-			_ = c.Restart(id)
+			if err := c.Restart(id); err != nil {
+				log.Printf("restart n%d: %v", id, err)
+			}
 		case 1: // partition: random minority vs majority
 			perm := r.Perm(*nodes)
 			k := 1 + r.Intn((*nodes-1)/2)
@@ -533,7 +548,9 @@ func nemesis(c *kvtest.Cluster, r *rand.Rand, d time.Duration, count map[string]
 			count["kill+isolate"]++
 			time.Sleep(hold)
 			c.Heal()
-			_ = c.Restart(id)
+			if err := c.Restart(id); err != nil {
+				log.Printf("restart n%d: %v", id, err)
+			}
 		}
 	}
 }
