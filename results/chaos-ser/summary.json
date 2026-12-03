@@ -1,0 +1,414 @@
+[
+  {
+    "run": 0,
+    "seed": 5000,
+    "nodes": 5,
+    "seconds": 19.755875314,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 101,
+    "txn_fail": 49,
+    "txn_info": 10,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 22,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 1,
+    "seed": 1005003,
+    "nodes": 5,
+    "seconds": 17.310475728,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill": 1,
+      "partition": 2
+    },
+    "txn_ok": 137,
+    "txn_fail": 58,
+    "txn_info": 1,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 15,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 2,
+    "seed": 2005006,
+    "nodes": 5,
+    "seconds": 17.99885717,
+    "faults": {
+      "isolate": 2,
+      "kill": 1,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 133,
+    "txn_fail": 56,
+    "txn_info": 7,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 19,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 3,
+    "seed": 3005009,
+    "nodes": 5,
+    "seconds": 19.734920058,
+    "faults": {
+      "clock-skew": 3,
+      "isolate": 2,
+      "kill": 1
+    },
+    "txn_ok": 132,
+    "txn_fail": 59,
+    "txn_info": 4,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 24,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 4,
+    "seed": 4005012,
+    "nodes": 5,
+    "seconds": 19.285101771,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill": 2
+    },
+    "txn_ok": 147,
+    "txn_fail": 65,
+    "txn_info": 3,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 20,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 5,
+    "seed": 5005015,
+    "nodes": 5,
+    "seconds": 21.438045683,
+    "faults": {
+      "isolate": 2,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 122,
+    "txn_fail": 35,
+    "txn_info": 8,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 26,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 6,
+    "seed": 6005018,
+    "nodes": 5,
+    "seconds": 19.702469931,
+    "faults": {
+      "clock-skew": 3,
+      "kill": 1,
+      "kill+isolate": 2
+    },
+    "txn_ok": 143,
+    "txn_fail": 69,
+    "txn_info": 5,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 24,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 7,
+    "seed": 7005021,
+    "nodes": 5,
+    "seconds": 18.621440375,
+    "faults": {
+      "clock-skew": 3,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 146,
+    "txn_fail": 48,
+    "txn_info": 6,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 10,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 8,
+    "seed": 8005024,
+    "nodes": 5,
+    "seconds": 429.457556961,
+    "faults": {
+      "clock-skew": 1,
+      "kill": 3,
+      "kill+isolate": 1
+    },
+    "txn_ok": 119,
+    "txn_fail": 127,
+    "txn_info": 10,
+    "ranges_at_end": 0,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 22,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 9,
+    "seed": 9005027,
+    "nodes": 5,
+    "seconds": 19.267126521,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 147,
+    "txn_fail": 67,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 8,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 10,
+    "seed": 10005030,
+    "nodes": 5,
+    "seconds": 68.677067584,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 2,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 125,
+    "txn_fail": 69,
+    "txn_info": 5,
+    "ranges_at_end": 0,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 12,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 11,
+    "seed": 11005033,
+    "nodes": 5,
+    "seconds": 18.146535343,
+    "faults": {
+      "isolate": 2,
+      "kill": 2,
+      "kill+isolate": 1
+    },
+    "txn_ok": 107,
+    "txn_fail": 46,
+    "txn_info": 5,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 23,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 12,
+    "seed": 12005036,
+    "nodes": 5,
+    "seconds": 16.992570268,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 190,
+    "txn_fail": 54,
+    "txn_info": 1,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 32,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 13,
+    "seed": 13005039,
+    "nodes": 5,
+    "seconds": 17.623833065,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 3,
+      "kill+isolate": 1
+    },
+    "txn_ok": 120,
+    "txn_fail": 43,
+    "txn_info": 4,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 9,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 14,
+    "seed": 14005042,
+    "nodes": 5,
+    "seconds": 19.691736954,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 3
+    },
+    "txn_ok": 122,
+    "txn_fail": 58,
+    "txn_info": 10,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 11,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 15,
+    "seed": 15005045,
+    "nodes": 5,
+    "seconds": 17.831610828,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 127,
+    "txn_fail": 54,
+    "txn_info": 2,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 6,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 16,
+    "seed": 16005048,
+    "nodes": 5,
+    "seconds": 428.88325483,
+    "faults": {
+      "kill+isolate": 1,
+      "partition": 4
+    },
+    "txn_ok": 44,
+    "txn_fail": 118,
+    "txn_info": 5,
+    "ranges_at_end": 0,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 6,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 17,
+    "seed": 17005051,
+    "nodes": 5,
+    "seconds": 16.694435283,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill": 1,
+      "kill+isolate": 1
+    },
+    "txn_ok": 108,
+    "txn_fail": 41,
+    "txn_info": 13,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 8,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 18,
+    "seed": 18005054,
+    "nodes": 5,
+    "seconds": 18.352496984,
+    "faults": {
+      "clock-skew": 2,
+      "kill": 3,
+      "partition": 1
+    },
+    "txn_ok": 133,
+    "txn_fail": 74,
+    "txn_info": 7,
+    "ranges_at_end": 5,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 7,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 19,
+    "seed": 19005057,
+    "nodes": 5,
+    "seconds": 18.708941555,
+    "faults": {
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 136,
+    "txn_fail": 66,
+    "txn_info": 11,
+    "ranges_at_end": 6,
+    "elle_level": "serializable",
+    "elle_valid": true,
+    "bank_reads": 8,
+    "bank_valid": true,
+    "valid": true
+  }
+]

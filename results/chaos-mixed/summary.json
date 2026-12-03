@@ -1,0 +1,822 @@
+[
+  {
+    "run": 0,
+    "seed": 1000,
+    "nodes": 5,
+    "seconds": 16.355438786,
+    "faults": {
+      "isolate": 1,
+      "kill": 1,
+      "partition": 4
+    },
+    "txn_ok": 55,
+    "txn_fail": 33,
+    "txn_info": 12,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 7,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 1,
+    "seed": 1001003,
+    "nodes": 5,
+    "seconds": 17.221886953,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill+isolate": 1,
+      "partition": 2
+    },
+    "txn_ok": 116,
+    "txn_fail": 47,
+    "txn_info": 4,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 22,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 2,
+    "seed": 2001006,
+    "nodes": 5,
+    "seconds": 18.354769057,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill": 2
+    },
+    "txn_ok": 122,
+    "txn_fail": 41,
+    "txn_info": 8,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 6,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 3,
+    "seed": 3001009,
+    "nodes": 5,
+    "seconds": 20.927661121,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill+isolate": 1,
+      "partition": 2
+    },
+    "txn_ok": 139,
+    "txn_fail": 44,
+    "txn_info": 5,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 12,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 4,
+    "seed": 4001012,
+    "nodes": 5,
+    "seconds": 17.84231224,
+    "faults": {
+      "clock-skew": 1,
+      "kill+isolate": 2,
+      "partition": 2
+    },
+    "txn_ok": 89,
+    "txn_fail": 36,
+    "txn_info": 1,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 7,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 5,
+    "seed": 5001015,
+    "nodes": 5,
+    "seconds": 17.327395194,
+    "faults": {
+      "clock-skew": 3,
+      "isolate": 1,
+      "partition": 2
+    },
+    "txn_ok": 160,
+    "txn_fail": 57,
+    "txn_info": 2,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 31,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 6,
+    "seed": 6001018,
+    "nodes": 5,
+    "seconds": 18.263437678,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 2,
+      "kill": 1,
+      "partition": 1
+    },
+    "txn_ok": 156,
+    "txn_fail": 49,
+    "txn_info": 5,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 23,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 7,
+    "seed": 7001021,
+    "nodes": 5,
+    "seconds": 428.533869542,
+    "faults": {
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 81,
+    "txn_fail": 129,
+    "txn_info": 4,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 15,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 8,
+    "seed": 8001024,
+    "nodes": 5,
+    "seconds": 18.325504726,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 1,
+      "partition": 2
+    },
+    "txn_ok": 117,
+    "txn_fail": 42,
+    "txn_info": 1,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 12,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 9,
+    "seed": 9001027,
+    "nodes": 5,
+    "seconds": 17.664972889,
+    "faults": {
+      "isolate": 3,
+      "kill+isolate": 1,
+      "partition": 2
+    },
+    "txn_ok": 167,
+    "txn_fail": 64,
+    "txn_info": 3,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 14,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 10,
+    "seed": 10001030,
+    "nodes": 5,
+    "seconds": 17.448260871,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill": 3
+    },
+    "txn_ok": 161,
+    "txn_fail": 60,
+    "txn_info": 3,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 17,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 11,
+    "seed": 11001033,
+    "nodes": 5,
+    "seconds": 18.549437639,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 3,
+      "partition": 2
+    },
+    "txn_ok": 132,
+    "txn_fail": 50,
+    "txn_info": 0,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 17,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 12,
+    "seed": 12001036,
+    "nodes": 5,
+    "seconds": 19.259162312,
+    "faults": {
+      "isolate": 2,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 92,
+    "txn_fail": 47,
+    "txn_info": 6,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 5,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 13,
+    "seed": 13001039,
+    "nodes": 5,
+    "seconds": 18.142227652,
+    "faults": {
+      "clock-skew": 3,
+      "isolate": 1,
+      "kill+isolate": 1
+    },
+    "txn_ok": 151,
+    "txn_fail": 52,
+    "txn_info": 1,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 19,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 14,
+    "seed": 14001042,
+    "nodes": 5,
+    "seconds": 17.25122686,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 3,
+      "partition": 1
+    },
+    "txn_ok": 85,
+    "txn_fail": 29,
+    "txn_info": 10,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 5,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 15,
+    "seed": 15001045,
+    "nodes": 5,
+    "seconds": 18.801228176,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 2
+    },
+    "txn_ok": 142,
+    "txn_fail": 51,
+    "txn_info": 12,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 20,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 16,
+    "seed": 16001048,
+    "nodes": 5,
+    "seconds": 429.787923305,
+    "faults": {
+      "kill": 3,
+      "kill+isolate": 2
+    },
+    "txn_ok": 124,
+    "txn_fail": 137,
+    "txn_info": 12,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 39,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 17,
+    "seed": 17001051,
+    "nodes": 5,
+    "seconds": 18.067894483,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 1
+    },
+    "txn_ok": 109,
+    "txn_fail": 41,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 14,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 18,
+    "seed": 18001054,
+    "nodes": 5,
+    "seconds": 19.185484398,
+    "faults": {
+      "clock-skew": 1,
+      "kill+isolate": 3,
+      "partition": 1
+    },
+    "txn_ok": 119,
+    "txn_fail": 47,
+    "txn_info": 7,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 6,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 19,
+    "seed": 19001057,
+    "nodes": 5,
+    "seconds": 21.810510558,
+    "faults": {
+      "kill": 4,
+      "partition": 1
+    },
+    "txn_ok": 121,
+    "txn_fail": 61,
+    "txn_info": 11,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 10,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 20,
+    "seed": 20001060,
+    "nodes": 5,
+    "seconds": 21.158804614,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill+isolate": 1,
+      "partition": 3
+    },
+    "txn_ok": 158,
+    "txn_fail": 61,
+    "txn_info": 5,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 13,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 21,
+    "seed": 21001063,
+    "nodes": 5,
+    "seconds": 17.03296737,
+    "faults": {
+      "kill": 1,
+      "kill+isolate": 3,
+      "partition": 1
+    },
+    "txn_ok": 119,
+    "txn_fail": 44,
+    "txn_info": 9,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 18,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 22,
+    "seed": 22001066,
+    "nodes": 5,
+    "seconds": 20.021006747,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill": 2,
+      "kill+isolate": 1
+    },
+    "txn_ok": 163,
+    "txn_fail": 58,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 18,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 23,
+    "seed": 23001069,
+    "nodes": 5,
+    "seconds": 18.927440925,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 108,
+    "txn_fail": 45,
+    "txn_info": 3,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 13,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 24,
+    "seed": 24001072,
+    "nodes": 5,
+    "seconds": 72.3412612,
+    "faults": {
+      "clock-skew": 2,
+      "kill+isolate": 2,
+      "partition": 2
+    },
+    "txn_ok": 109,
+    "txn_fail": 56,
+    "txn_info": 9,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 12,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 25,
+    "seed": 25001075,
+    "nodes": 5,
+    "seconds": 19.81949602,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 175,
+    "txn_fail": 66,
+    "txn_info": 3,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 28,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 26,
+    "seed": 26001078,
+    "nodes": 5,
+    "seconds": 16.862767451,
+    "faults": {
+      "clock-skew": 1,
+      "kill+isolate": 3
+    },
+    "txn_ok": 149,
+    "txn_fail": 45,
+    "txn_info": 8,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 29,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 27,
+    "seed": 27001081,
+    "nodes": 5,
+    "seconds": 19.386090032,
+    "faults": {
+      "kill": 2,
+      "kill+isolate": 3
+    },
+    "txn_ok": 117,
+    "txn_fail": 44,
+    "txn_info": 17,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 25,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 28,
+    "seed": 28001084,
+    "nodes": 5,
+    "seconds": 19.932270463000002,
+    "faults": {
+      "isolate": 2,
+      "kill": 2,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 116,
+    "txn_fail": 50,
+    "txn_info": 5,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 13,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 29,
+    "seed": 29001087,
+    "nodes": 5,
+    "seconds": 17.955003902,
+    "faults": {
+      "clock-skew": 2,
+      "kill": 2,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 135,
+    "txn_fail": 41,
+    "txn_info": 9,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 24,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 30,
+    "seed": 30001090,
+    "nodes": 5,
+    "seconds": 17.296565052,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 2,
+      "kill+isolate": 2
+    },
+    "txn_ok": 125,
+    "txn_fail": 42,
+    "txn_info": 5,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 18,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 31,
+    "seed": 31001093,
+    "nodes": 5,
+    "seconds": 17.967133861,
+    "faults": {
+      "clock-skew": 1,
+      "kill": 2,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 97,
+    "txn_fail": 38,
+    "txn_info": 8,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 15,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 32,
+    "seed": 32001096,
+    "nodes": 5,
+    "seconds": 18.823807164,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 2,
+      "kill": 1,
+      "kill+isolate": 1
+    },
+    "txn_ok": 144,
+    "txn_fail": 53,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 21,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 33,
+    "seed": 33001099,
+    "nodes": 5,
+    "seconds": 17.773504862,
+    "faults": {
+      "clock-skew": 2,
+      "kill": 3,
+      "kill+isolate": 1
+    },
+    "txn_ok": 165,
+    "txn_fail": 68,
+    "txn_info": 6,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 17,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 34,
+    "seed": 34001102,
+    "nodes": 5,
+    "seconds": 18.430382491,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 2
+    },
+    "txn_ok": 184,
+    "txn_fail": 69,
+    "txn_info": 4,
+    "ranges_at_end": 5,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 25,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 35,
+    "seed": 35001105,
+    "nodes": 5,
+    "seconds": 18.985409364,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 1,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 155,
+    "txn_fail": 55,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 24,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 36,
+    "seed": 36001108,
+    "nodes": 5,
+    "seconds": 18.549926569,
+    "faults": {
+      "clock-skew": 1,
+      "kill": 1,
+      "kill+isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 134,
+    "txn_fail": 67,
+    "txn_info": 3,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 10,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 37,
+    "seed": 37001111,
+    "nodes": 5,
+    "seconds": 18.084631721,
+    "faults": {
+      "clock-skew": 2,
+      "isolate": 2,
+      "partition": 1
+    },
+    "txn_ok": 126,
+    "txn_fail": 43,
+    "txn_info": 6,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 16,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 38,
+    "seed": 38001114,
+    "nodes": 5,
+    "seconds": 428.492400412,
+    "faults": {
+      "kill": 3,
+      "kill+isolate": 1,
+      "partition": 1
+    },
+    "txn_ok": 164,
+    "txn_fail": 160,
+    "txn_info": 3,
+    "ranges_at_end": 0,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 50,
+    "bank_valid": true,
+    "valid": true
+  },
+  {
+    "run": 39,
+    "seed": 39001117,
+    "nodes": 5,
+    "seconds": 19.334069483,
+    "faults": {
+      "clock-skew": 1,
+      "isolate": 1,
+      "kill": 2,
+      "partition": 1
+    },
+    "txn_ok": 165,
+    "txn_fail": 49,
+    "txn_info": 7,
+    "ranges_at_end": 6,
+    "elle_level": "snapshot-isolation",
+    "elle_valid": true,
+    "bank_reads": 17,
+    "bank_valid": true,
+    "valid": true
+  }
+]
